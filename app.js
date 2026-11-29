@@ -472,8 +472,20 @@ async function partilharResultado(p,id){const x=exDe(p.id,id);toast("A preparar 
   g.fillStyle="#6f7d73";g.font="500 26px "+fam;g.fillText(nomeDe(id)+"  ·  possn.github.io/Dorsal",72,H-40);
   const blob=await new Promise(r=>c.toBlob(r,"image/png"));const nomeF=(p.nome.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/gi,"-").toLowerCase()||"prova")+".png";
   const file=new File([blob],nomeF,{type:"image/png"});
-  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:p.nome});return}}catch(e){if(e&&e.name==="AbortError")return}
-  const a=h("a",{href:URL.createObjectURL(blob),download:nomeF});document.body.append(a);a.click();a.remove();toast("Imagem descarregada")}
+  previewImagem(file,p.nome)}
+// Pré-visualização de uma imagem gerada: o utilizador vê-a primeiro e só depois partilha ou guarda.
+function previewImagem(file,titulo){document.querySelector(".prevov")?.remove();const url=URL.createObjectURL(file);
+  const fechar=()=>{ov.remove();URL.revokeObjectURL(url);document.removeEventListener("keydown",esc)},esc=e=>{if(e.key==="Escape")fechar()};
+  const guardar=()=>{const a=h("a",{href:url,download:file.name});document.body.append(a);a.click();a.remove();toast("Imagem guardada")};
+  const podePartilhar=!!(navigator.canShare&&navigator.canShare({files:[file]}));
+  const ov=h("div",{class:"prevov",role:"dialog","aria-modal":"true","aria-label":"Pré-visualização da imagem"},
+    h("div",{class:"prevtopo"},h("strong",{text:titulo||"Imagem"}),h("button",{class:"prevx",type:"button","aria-label":"Fechar",onclick:fechar,text:"✕"})),
+    h("div",{class:"previmg"},h("img",{src:url,alt:"Imagem do resultado: "+(titulo||"")})),
+    h("div",{class:"prevacoes"},
+      podePartilhar?h("button",{class:"btn primary",type:"button",onclick:async()=>{try{await navigator.share({files:[file],title:titulo||""})}catch(e){if(!e||e.name!=="AbortError")guardar()}},text:"Partilhar"}):null,
+      h("button",{class:"btn"+(podePartilhar?"":" primary"),type:"button",onclick:guardar,text:"Guardar"}),
+      h("button",{class:"btn ghost",type:"button",onclick:fechar,text:"Fechar"})));
+  ov.addEventListener("click",e=>{if(e.target===ov||e.target.classList.contains("previmg"))fechar()});document.addEventListener("keydown",esc);document.body.append(ov)}
 
 // ---------- calendário subscrito ----------
 function calSubscrever(){const box=h("article",{class:"sec calsub"});box.append(h("h1",{text:"Calendário no telemóvel"}),

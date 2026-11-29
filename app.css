@@ -650,3 +650,13 @@ body.modo-seguir>*:not(#seguir):not(#toast){display:none !important}
 .bottomnav{transform:translate3d(0,var(--vvfix,0px),0);will-change:transform}
 .toast{margin-bottom:calc(-1 * var(--vvfix,0px))}
 body.a-escrever .bottomnav{visibility:hidden}
+/* pré-visualização de imagens geradas */
+.prevov{position:fixed;inset:0;z-index:95;background:#0b100d;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px calc(env(safe-area-inset-bottom,0px) + 14px);gap:12px}
+.prevtopo{display:flex;align-items:center;justify-content:space-between;color:#fff;gap:12px}
+.prevtopo strong{font-family:var(--display);font-size:1.15rem;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prevx{background:rgba(255,255,255,.12);border:0;color:#fff;width:40px;height:40px;border-radius:50%;font-size:1.1rem;flex:none}
+.previmg{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.previmg img{max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.prevacoes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.prevacoes .btn{min-width:110px}
+.prevacoes .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
