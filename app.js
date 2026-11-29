@@ -1430,6 +1430,19 @@ function desenharMenu(){const cur=secAtual()||"provas";
     h("li",{class:"sep"}),h("li",null,h("a",{href:"#s=privacidade",onclick:()=>abrirMenu(false),"aria-current":cur==="privacidade"?"page":null},ic("privacidade"),"Privacidade e dados")))}
 $("menuBtn").addEventListener("click",()=>abrirMenu(true));
 // ---------- puxar para actualizar ----------
+// iOS 26: depois de fechar o teclado (e por vezes ao fazer scroll), o Safari/WebKit deixa a "janela" desalinhada
+// e as barras fixas em baixo sobem para o meio do ecrã. Corrige alinhando a barra com a parte visível do ecrã.
+(function(){const vv=window.visualViewport;if(!vv)return;const nav=document.querySelector(".bottomnav");if(!nav)return;let raf=0;
+  const teclado=()=>{const a=document.activeElement;return !!a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!/^(checkbox|radio|button|submit|range|file|date|time)$/.test(a.type||"")};
+  const ajustar=()=>{raf=0;const kb=teclado();document.body.classList.toggle("a-escrever",kb);
+    const d=Math.round(vv.offsetTop+vv.height-window.innerHeight);
+    const off=!kb&&Math.abs(d)>2&&Math.abs(d)<window.innerHeight?d:0;
+    document.documentElement.style.setProperty("--vvfix",off+"px")};
+  const agendar=()=>{if(!raf)raf=requestAnimationFrame(ajustar)};
+  vv.addEventListener("resize",agendar);vv.addEventListener("scroll",agendar);window.addEventListener("scroll",agendar,{passive:true});
+  document.addEventListener("focusin",agendar);
+  document.addEventListener("focusout",()=>{agendar();setTimeout(()=>{if(!teclado()&&vv.offsetTop>0)window.scrollTo(window.scrollX,window.scrollY);agendar()},350)});
+  ajustar()})();
 (function(){const el=$("ptr"),t=el.querySelector(".ptr-t"),LIM=72;let y0=null,dy=0,aCarregar=false;
   const pode=()=>window.scrollY<=0&&$("menu").hidden&&!aEscrever()&&ONLINE;
   window.addEventListener("touchstart",e=>{if(aCarregar||!pode()||e.touches.length!==1){y0=null;return}y0=e.touches[0].clientY;dy=0},{passive:true});

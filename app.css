@@ -646,3 +646,7 @@ body.modo-seguir>*:not(#seguir):not(#toast){display:none !important}
 .fizinline{margin-top:10px;padding:10px 12px;border-radius:12px;border:2px solid var(--accent);display:flex;flex-direction:column;gap:6px}
 .fizinline p{margin:0}.fizinline .row{gap:8px}
 .fizinline.feito,.fizcard.feito{border-color:#3fbf6f;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}
+/* iOS 26: compensação da barra de baixo (ver app.js, --vvfix) e esconder enquanto se escreve */
+.bottomnav{transform:translate3d(0,var(--vvfix,0px),0);will-change:transform}
+.toast{margin-bottom:calc(-1 * var(--vvfix,0px))}
+body.a-escrever .bottomnav{visibility:hidden}
