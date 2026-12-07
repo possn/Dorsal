@@ -1,0 +1,41 @@
+{
+ "gerado_em": "2026-12-07T15:42:21Z",
+ "recolhidas": 169,
+ "unicas": 160,
+ "existentes": 253,
+ "novas": [
+  {
+   "id": "trilhos-castro-de-santiago-sunset-edition-2027-07-10",
+   "nome": "Trilhos Castro de Santiago - Sunset Edition",
+   "data": "2027-07-10",
+   "concelho": "Figueiró da Granja",
+   "distrito": "Guarda",
+   "distancias": "Trail curto",
+   "hora": "",
+   "info": "https://gotrail.run/pt/event/trilhos-castro-de-santiago-sunset-edition",
+   "inscricao": "",
+   "fonte": "gotrail.run",
+   "nota": ""
+  }
+ ],
+ "completar": [
+  {
+   "id": "trail-running-almourol-a-vista-2027-02-28",
+   "inscricao": "https://www.trilhoperdido.com/evento/trail-running-almourol-a-vista-2027"
+  }
+ ],
+ "registo": [
+  "gotrail página 1: 19 provas de trail",
+  "gotrail página 2: 20 provas de trail",
+  "gotrail página 3: 20 provas de trail",
+  "gotrail página 4: 14 provas de trail",
+  "gotrail página 5: 17 provas de trail",
+  "gotrail página 6: 18 provas de trail",
+  "gotrail página 7: 20 provas de trail",
+  "gotrail página 8: 16 provas de trail",
+  "gotrail página 9: 14 provas de trail",
+  "Trilho Perdido: 11 provas de trail em 16 eventos",
+  "Portugal Running: 0 eventos no sitemap",
+  "Portugal Running: 0 provas futuras de trail (0 páginas lidas nesta corrida)"
+ ]
+}
